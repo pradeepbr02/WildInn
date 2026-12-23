@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.neon
+.browser-verify-*/
+public/video/*.jar
+public/video/dependency/*.jar

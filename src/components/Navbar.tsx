@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import SearchModal from './SearchModal';
-import { WhatsAppIcon, WHATSAPP_URL } from './WhatsAppButton';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -106,17 +105,6 @@ export default function Navbar() {
                 <Search className="h-3.5 w-3.5" />
                 <span className="hidden min-[380px]:inline">Search</span>
               </button>
-
-              {/* Mobile WhatsApp icon */}
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat on WhatsApp"
-                className="md:hidden flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform active:scale-95"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-              </a>
 
               <div className="hidden md:flex items-center space-x-7">
                 {navLinks.map((link) => (

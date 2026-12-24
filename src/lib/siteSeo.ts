@@ -2,6 +2,7 @@ import { COMING_SOON, DESTINATIONS } from '../data/destinationsData';
 
 const SITE_ORIGIN = 'https://wildinn.in';
 const SITE_NAME = 'Wild Inn';
+const SITE_LANGUAGE = 'en-IN';
 const DEFAULT_IMAGE = '/img/pexels-best-safari-insights-2159031159-35751549.webp';
 const SCHEMA_CONTEXT = 'https://schema.org';
 
@@ -22,12 +23,14 @@ type PageHead = {
   schemas: Record<string, unknown>[];
 };
 
+const homePage = {
+  name: SITE_NAME,
+  title: 'Wild Inn | Luxury Wildlife Safaris & Jungle Holidays in South India',
+  description: 'Plan luxury wildlife safaris and jungle stays with Wild Inn in Kabini, Bandipur, Masinagudi and Mudumalai. Explore packages in Karnataka and Tamil Nadu.',
+};
+
 const pages = new Map<string, Page>(Object.entries({
-  '/': {
-    name: SITE_NAME,
-    title: 'Wild Inn | Kabini Safaris & Wildlife Tours in India',
-    description: 'Plan a wildlife safari with Wild Inn. Explore Kabini safari packages, forest stays in Bandipur and Masinagudi, and upcoming experiences in BRT Tiger Reserve.',
-  },
+  '/': homePage,
   '/experiences': {
     name: 'Experiences',
     title: 'Wildlife Safari Packages in India & Kenya',
@@ -76,31 +79,53 @@ export function pageUrl(pathname: string): string {
   return `${SITE_ORIGIN}${pathname}`;
 }
 
-const homeSchemas = [
-  {
-    '@context': SCHEMA_CONTEXT,
-    '@type': 'Organization',
-    '@id': pageUrl('/#organization'),
-    name: SITE_NAME,
-    url: pageUrl('/'),
-    logo: pageUrl('/wild-inn-logo.webp'),
-    sameAs: ['https://www.instagram.com/wild.inn_/'],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+918525911685',
-      contactType: 'customer service',
-      email: 'support@wildinn.com',
+const organizationId = pageUrl('/#organization');
+const websiteId = pageUrl('/#website');
+
+const homeSchemas = [{
+  '@context': SCHEMA_CONTEXT,
+  '@graph': [
+    {
+      '@type': 'TravelAgency',
+      '@id': organizationId,
+      name: SITE_NAME,
+      url: pageUrl('/'),
+      description: homePage.description,
+      logo: pageUrl('/wild-inn-logo.webp'),
+      sameAs: ['https://www.instagram.com/wild.inn_/'],
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Karnataka' },
+        { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
+        { '@type': 'Country', name: 'India' },
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+918525911685',
+        contactType: 'customer service',
+        email: 'support@wildinn.com',
+      },
     },
-  },
-  {
-    '@context': SCHEMA_CONTEXT,
-    '@type': 'WebSite',
-    name: SITE_NAME,
-    alternateName: 'WildInn',
-    url: pageUrl('/'),
-    publisher: { '@id': pageUrl('/#organization') },
-  },
-];
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: SITE_NAME,
+      alternateName: 'WildInn',
+      url: pageUrl('/'),
+      publisher: { '@id': organizationId },
+      inLanguage: SITE_LANGUAGE,
+    },
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl('/#webpage'),
+      name: homePage.title,
+      url: pageUrl('/'),
+      description: homePage.description,
+      about: { '@id': organizationId },
+      isPartOf: { '@id': websiteId },
+      inLanguage: SITE_LANGUAGE,
+    },
+  ],
+}];
 
 function pageSchemas(path: string, page: Page, image: string): PageHead['schemas'] {
   if (path === '/') return homeSchemas;
@@ -146,21 +171,26 @@ export function getPageHead(pathname: string): PageHead {
   const canonical = pageUrl(path);
   const { description } = page;
   const image = pageUrl(page.image ?? DEFAULT_IMAGE);
+  const imageAlt = page.image ? page.name : 'A tiger standing on a rock beside forest water';
   return {
     title,
     canonical,
     meta: [
       { name: 'description', content: description },
+      { name: 'robots', content: 'max-image-preview:large' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonical },
       { property: 'og:type', content: 'website' },
       { property: 'og:image', content: image },
+      { property: 'og:image:alt', content: imageAlt },
+      { property: 'og:locale', content: SITE_LANGUAGE.replace('-', '_') },
       { property: 'og:site_name', content: SITE_NAME },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
       { name: 'twitter:image', content: image },
+      { name: 'twitter:image:alt', content: imageAlt },
     ],
     schemas: pageSchemas(path, page, image),
   };

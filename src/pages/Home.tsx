@@ -35,10 +35,10 @@ export default function Home() {
               Premium Wilderness Safaris
             </span>
             <h1 className="font-sans text-[36px] sm:text-[48px] md:text-[56px] lg:text-[64px] font-normal tracking-tight leading-[1.1] text-white">
-              Wildlife Safaris in Kabini and Beyond
+              Luxury Wildlife Safaris in South India
             </h1>
             <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed font-sans font-light max-w-xl">
-              Wild Inn plans guided safaris and stays in Kabini, Bandipur and Masinagudi. Compare packages for forest drives, wildlife photography and weekends near the reserves.
+              Wild Inn plans guided wildlife safaris and jungle stays in Kabini, Bandipur, Masinagudi and Mudumalai. Compare packages for forest drives, wildlife photography and weekends near the reserves.
             </p>
           </div>
           
@@ -182,6 +182,31 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="safari-planning-heading" className="border-y border-white/10 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 xl:px-20">
+        <div className="mx-auto grid max-w-[1280px] gap-5 md:grid-cols-[1fr_2fr] md:gap-10">
+          <h2 id="safari-planning-heading" className="text-3xl font-normal tracking-tight sm:text-4xl">
+            Plan a South India Safari
+          </h2>
+          <div className="space-y-4 text-sm font-light leading-relaxed text-white/75 sm:text-base">
+            <p>
+              Starting in Bengaluru (Bangalore) or Mysuru (Mysore)? Compare{' '}
+              <Link to="/experiences/kabini" className="text-white underline underline-offset-4">Kabini safari packages</Link>
+              {' '}near Nagarahole National Park with{' '}
+              <Link to="/experiences/bandipur" className="text-white underline underline-offset-4">Bandipur jungle stays</Link>.
+              If you’re travelling from Chennai, explore{' '}
+              <Link to="/experiences/masinagudi" className="text-white underline underline-offset-4">Masinagudi and Mudumalai safaris</Link>
+              {' '}in Tamil Nadu.
+            </p>
+            <p>
+              Our safari in{' '}
+              <Link to="/experiences/brt" className="text-white underline underline-offset-4">BRT Tiger Reserve (BR Hills)</Link>
+              {' '}is coming soon. For a trip you can plan now,{' '}
+              <Link to="/contact" className="text-white underline underline-offset-4">ask us about available stays and travel options</Link>.
+            </p>
           </div>
         </div>
       </section>

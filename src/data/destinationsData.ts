@@ -515,8 +515,8 @@ export const COMING_SOON = [
   {
     id: 'brt',
     name: 'BRT Tiger Reserve',
-    description: 'The Biligiri Ranganatha Swamy Temple (BRT) Tiger Reserve in Karnataka connects the Eastern and Western Ghats.',
-    planningNote: 'Also known as BR Hills, the reserve lies in Chamarajanagar district. Its wooded slopes and hilltop grasslands are home to elephants, gaur and a wide variety of birds.',
+    description: 'BRT Tiger Reserve, also called BR Hills, links the Eastern and Western Ghats in Karnataka.',
+    planningNote: 'The Biligiri Ranganatha Swamy Temple Tiger Reserve lies in Chamarajanagar district. Its wooded slopes and hilltop grasslands are home to elephants, gaur and a wide variety of birds.',
     heroImage: '/img/pexels-leon-aschemann-734730704-27834738.webp',
     imagePosition: 'object-center',
     region: 'Karnataka'

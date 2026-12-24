@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { DESTINATIONS } from '../data/destinationsData';
+import { EXPEDITION_NAME } from '../lib/brand';
 import ScenicVideo from '../components/ScenicVideo';
 import ResponsivePhoto, { backwatersPoster, heroPoster } from '../components/ResponsivePhoto';
 
@@ -115,7 +116,7 @@ export default function Home() {
                 Our Experiences
               </div>
               <h2 className="font-sans text-[32px] sm:text-[38px] md:text-[42px] lg:text-[46px] leading-[1.1] tracking-tight text-white font-normal max-w-2xl">
-                Explore South India with WildInn
+                Explore South India with {EXPEDITION_NAME}
               </h2>
             </div>
             <div className="flex items-center gap-3 shrink-0">

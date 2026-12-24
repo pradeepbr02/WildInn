@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import ResponsivePhoto, { footerPhoto } from './ResponsivePhoto';
+import { EXPEDITION_NAME, INSTAGRAM_URL } from '../lib/brand';
 
 export default function Footer() {
   const scrolltoTop = () => {
@@ -32,11 +33,12 @@ export default function Footer() {
                 <img
                   src="/logo.webp"
                   loading="lazy"
-                  alt="Wild Inn Logo"
+                  alt=""
                   className="w-12 h-12 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-110"
                 />
                 <span className="font-sans text-[32px] sm:text-[40px] font-normal tracking-tight text-white leading-none">
-                  Wild Inn.
+                  Wildinn
+                  <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">Expeditions</span>
                 </span>
               </Link>
               <div className="h-[1px] w-12 bg-white/20" />
@@ -102,7 +104,8 @@ export default function Footer() {
                   <li className="pt-2">
                     <a
                       id="footer-social-instagram"
-                      href="https://www.instagram.com/wild.inn_/"
+                      href={INSTAGRAM_URL}
+                      aria-label={`${EXPEDITION_NAME} on Instagram`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors font-sans font-medium text-sm bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full hover:bg-white/10"

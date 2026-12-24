@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import SearchModal from './SearchModal';
+import { EXPEDITION_NAME } from '../lib/brand';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -62,7 +63,7 @@ export default function Navbar() {
 
             {/* Left: Logo and Brand */}
             <div className="shrink-0">
-              <Link id="logo-link" to="/" className="group flex items-center gap-2.5 md:gap-3">
+              <Link id="logo-link" to="/" aria-label={`${EXPEDITION_NAME} home`} className="group flex items-center gap-2.5 md:gap-3">
                 <img
                   src="/logo.webp"
                   alt=""
@@ -71,10 +72,10 @@ export default function Navbar() {
                 />
                 <span className="flex items-baseline gap-1.5">
                   <span className="whitespace-nowrap font-sans text-[17px] font-semibold tracking-wide text-white">
-                    Wild Inn
+                    Wildinn
                   </span>
-                  <span className="hidden font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-white/45 md:inline">
-                    Expedition
+                  <span className="hidden font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-white/80 md:inline">
+                    Expeditions
                   </span>
                 </span>
               </Link>

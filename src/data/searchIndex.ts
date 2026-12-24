@@ -1,5 +1,6 @@
 import { DESTINATIONS, COMING_SOON } from './destinationsData';
 import { FAQS } from '../data';
+import { EXPEDITION_NAME } from '../lib/brand';
 
 export type SearchEntry = {
   id: string;
@@ -14,7 +15,7 @@ export type SearchEntry = {
 };
 
 const PAGES: SearchEntry[] = [
-  { id: 'page-home', group: 'Pages', title: 'Wild Inn Home', to: '/', keywords: 'home wildinn start' },
+  { id: 'page-home', group: 'Pages', title: 'Wild Inn Home', subtitle: EXPEDITION_NAME, to: '/', keywords: 'home start' },
   { id: 'page-experiences', group: 'Pages', title: 'Experiences', subtitle: 'All safari journeys & packages', to: '/experiences', keywords: 'experiences tours packages safaris journeys prices' },
   { id: 'page-reels', group: 'Pages', title: 'Reels', subtitle: 'Short films from the field', to: '/reels', keywords: 'reels videos clips instagram watch' },
   { id: 'page-about', group: 'Pages', title: 'About', subtitle: 'The story behind Wild Inn', to: '/about', keywords: 'about story team philosophy' },

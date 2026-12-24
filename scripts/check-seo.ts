@@ -10,6 +10,18 @@ const sitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m 
 assert.deepEqual(sitemap, PUBLIC_PAGE_PATHS.map(pageUrl));
 const titles = new Set<string>();
 const home = read('index.html');
+const brand = 'Wildinn Expeditions';
+const instagram = 'https://www.instagram.com/wild.inn_/';
+
+assert.match(home, /<title>Wildinn Expeditions \| Kabini Safari/);
+assert.match(home, /property="og:title" content="Wildinn Expeditions /);
+assert.match(home, /name="twitter:title" content="Wildinn Expeditions /);
+
+function checkBrand(entity: {name: string; alternateName: string[]}) {
+  assert.equal(entity.name, 'Wild Inn');
+  assert.ok(entity.alternateName.includes(brand));
+  assert.ok(entity.alternateName.includes('WildInn'));
+}
 
 for (const path of PUBLIC_PAGE_PATHS) {
   const html = path === '/' ? home : read(path.slice(1) + '.html');
@@ -24,7 +36,21 @@ for (const path of PUBLIC_PAGE_PATHS) {
   assert.doesNotMatch(html, /name="(?:robots|googlebot)"[^>]*noindex/i);
   const scripts = [...html.matchAll(/type="application\/ld\+json">([^<]+)<\/script>/g)];
   assert.ok(scripts.length, path);
-  for (const [, json] of scripts) JSON.parse(json);
+  assert.ok(html.includes(`href="${instagram}"`), path);
+  const schemas = scripts.map(([, json]) => JSON.parse(json));
+  if (path === '/') {
+    const graph = schemas[0]['@graph'];
+    const agency = graph.find((s: Record<string, unknown>) => s['@type'] === 'TravelAgency');
+    const website = graph.find((s: Record<string, unknown>) => s['@type'] === 'WebSite');
+    checkBrand(agency);
+    checkBrand(website);
+    assert.ok(agency.sameAs.includes(instagram));
+    assert.equal(website.publisher['@id'], agency['@id']);
+  } else if (path.startsWith('/experiences/')) {
+    const publisher = schemas.find(s => s['@type'] === 'WebPage').publisher;
+    checkBrand(publisher);
+    assert.ok(publisher.sameAs.includes(instagram));
+  }
   for (const [, photo] of html.matchAll(/srcset="\/mobile\/([^"]+)"/gi)) {
     assert.ok(existsSync(new URL('mobile/' + photo, dist)), photo);
   }
@@ -36,7 +62,7 @@ for (const path of PUBLIC_PAGE_PATHS) {
 
 const entries = buildSearchIndex();
 const targets = {
-  wildinn: '/', 'wild inn': '/', 'kabini safari': '/experiences/kabini',
+  wildinn: '/', 'wild inn': '/', [brand]: '/', 'kabini safari': '/experiences/kabini',
   BRT: '/experiences/brt', 'brt safari': '/experiences/brt',
   madhumalai: '/experiences/masinagudi', mudumalai: '/experiences/masinagudi',
 };

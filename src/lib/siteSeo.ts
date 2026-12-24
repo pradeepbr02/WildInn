@@ -1,8 +1,8 @@
 import { COMING_SOON, DESTINATIONS } from '../data/destinationsData';
+import { EXPEDITION_NAME, INSTAGRAM_URL, SITE_NAME } from './brand';
 
 const SITE_ORIGIN = 'https://wildinn.in';
-const SITE_NAME = 'Wild Inn';
-const ALTERNATE_NAME = 'WildInn';
+const ALTERNATE_NAMES = [EXPEDITION_NAME, 'WildInn'];
 const SITE_LANGUAGE = 'en-IN';
 const DEFAULT_IMAGE = '/img/pexels-best-safari-insights-2159031159-35751549.webp';
 const SCHEMA_CONTEXT = 'https://schema.org';
@@ -26,8 +26,8 @@ type PageHead = {
 
 const homePage = {
   name: SITE_NAME,
-  title: 'Wild Inn | Kabini Safari Packages & South India Jungle Stays',
-  description: 'Plan a wildlife holiday with Wild Inn. Compare Kabini safari packages, Bandipur forest stays and Masinagudi retreats near Mudumalai Tiger Reserve.',
+  title: `${EXPEDITION_NAME} | Kabini Safari & South India Jungle Stays`,
+  description: 'Plan a South India safari with Wild Inn. Compare Kabini safari packages, Bandipur forest stays and Masinagudi retreats near Mudumalai Tiger Reserve.',
 };
 
 const pages = new Map<string, Page>(Object.entries({
@@ -83,18 +83,22 @@ export function pageUrl(pathname: string): string {
 const organizationId = pageUrl('/#organization');
 const websiteId = pageUrl('/#website');
 
+const agency = {
+  '@type': 'TravelAgency',
+  '@id': organizationId,
+  name: SITE_NAME,
+  alternateName: ALTERNATE_NAMES,
+  url: pageUrl('/'),
+  sameAs: [INSTAGRAM_URL],
+};
+
 const homeSchemas = [{
   '@context': SCHEMA_CONTEXT,
   '@graph': [
     {
-      '@type': 'TravelAgency',
-      '@id': organizationId,
-      name: SITE_NAME,
-      alternateName: ALTERNATE_NAME,
-      url: pageUrl('/'),
+      ...agency,
       description: homePage.description,
       logo: pageUrl('/wild-inn-logo.webp'),
-      sameAs: ['https://www.instagram.com/wild.inn_/'],
       areaServed: [
         { '@type': 'AdministrativeArea', name: 'Karnataka' },
         { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
@@ -111,7 +115,7 @@ const homeSchemas = [{
       '@type': 'WebSite',
       '@id': websiteId,
       name: SITE_NAME,
-      alternateName: ALTERNATE_NAME,
+      alternateName: ALTERNATE_NAMES,
       url: pageUrl('/'),
       publisher: { '@id': organizationId },
       inLanguage: SITE_LANGUAGE,
@@ -155,7 +159,7 @@ function pageSchemas(path: string, page: Page, image: string): PageHead['schemas
       description: page.description,
       inLanguage: SITE_LANGUAGE,
       isPartOf: { '@id': websiteId },
-      publisher: { '@id': organizationId, '@type': 'TravelAgency', name: SITE_NAME, url: pageUrl('/') },
+      publisher: agency,
       mainEntity: {
         '@type': 'TouristDestination',
         name: page.name,

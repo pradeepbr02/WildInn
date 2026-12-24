@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Clock, Mail, ArrowUpRight, CheckCircle2, AlertCircle, ChevronDown, Calendar, Plus, Minus, Instagram } from 'lucide-react';
+import { EXPEDITION_NAME, INSTAGRAM_URL } from '../lib/brand';
 import { DESTINATIONS } from '../data/destinationsData';
 
 function getTodayDateString() {
@@ -492,11 +493,11 @@ export default function Contact() {
                 <Instagram className="w-5 h-5 text-white" />
               </div>
               <h3 className="font-sans text-lg sm:text-xl font-medium text-white mb-3">
-                Follow Along
+                {EXPEDITION_NAME}
               </h3>
               <div className="space-y-1">
                 <p className="text-white/70 font-sans font-light text-sm sm:text-base leading-relaxed hover:text-white transition-colors">
-                  <a href="https://www.instagram.com/wild.inn_/" target="_blank" rel="noopener noreferrer">
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`${EXPEDITION_NAME} on Instagram, @wild.inn_`}>
                     @wild.inn_
                   </a>
                 </p>

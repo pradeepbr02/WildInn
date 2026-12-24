@@ -28,6 +28,10 @@ for (const path of PUBLIC_PAGE_PATHS) {
   for (const [, photo] of html.matchAll(/srcset="\/mobile\/([^"]+)"/gi)) {
     assert.ok(existsSync(new URL('mobile/' + photo, dist)), photo);
   }
+  if (path === '/' || path.startsWith('/experiences')) {
+    const firstPhoto = html.match(/<main\b[\s\S]*?srcset="(\/mobile\/[^"]+)"/i)?.[1];
+    assert.ok(firstPhoto && html.includes(`rel="preload" as="image" href="${firstPhoto}"`), path);
+  }
 }
 
 const entries = buildSearchIndex();

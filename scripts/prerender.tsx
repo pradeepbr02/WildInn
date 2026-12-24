@@ -5,7 +5,7 @@ import ffmpeg from 'ffmpeg-static';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App, { loadPublicPages } from '../src/App';
-import { heroPoster, backwatersPoster } from '../src/components/ResponsivePhoto';
+import { heroPoster, backwatersPoster, footerPhoto, mobileMedia } from '../src/components/ResponsivePhoto';
 import { COMING_SOON, DESTINATIONS } from '../src/data/destinationsData';
 import { getPageHead, pageUrl, PUBLIC_PAGE_PATHS } from '../src/lib/siteSeo';
 
@@ -22,24 +22,35 @@ if (!headSlot.test(template) || !template.includes(rootSlot)) {
 const publicPages = await loadPublicPages();
 
 // Resize local assets only in the build output. Keep the original files for wide screens.
-const photos = new Set([heroPoster, backwatersPoster, ...[...DESTINATIONS, ...COMING_SOON].map(d => d.heroImage)]);
+const heroByPath = new Map<string, string>([
+  ['/', heroPoster],
+  ['/experiences', DESTINATIONS[0].heroImage],
+]);
+for (const destination of [...DESTINATIONS, ...COMING_SOON]) {
+  heroByPath.set(`/experiences/${destination.id}`, destination.heroImage);
+}
+const photos = new Set([backwatersPoster, footerPhoto, ...heroByPath.values()]);
 if (!ffmpeg) throw new Error('ffmpeg-static is required to build mobile photos');
 for (const photo of photos) {
   const output = new URL(`mobile${photo}`, dist);
   await mkdir(new URL('.', output), { recursive: true });
+  // Portrait photos already have enough height for tall screens at a smaller width.
+  const width = photo === heroPoster ? '1120' : 'if(gt(ih,iw),768,960)';
   execFileSync(ffmpeg, [
     '-hide_banner', '-loglevel', 'error', '-nostdin', '-y',
     '-i', fileURLToPath(new URL(photo.slice(1), dist)),
-    '-vf', `scale='min(iw,${photo === heroPoster ? 1440 : 960})':-2:flags=lanczos`,
-    '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', fileURLToPath(output),
+    '-vf', `scale='min(iw,${width})':-2:flags=lanczos`,
+    '-frames:v', '1', '-c:v', 'libwebp', '-quality', '72', '-compression_level', '6', fileURLToPath(output),
   ]);
 }
 
 function renderHead(pathname: string) {
   const { title, canonical, meta, schemas } = getPageHead(pathname);
+  const hero = heroByPath.get(pathname);
   return renderToStaticMarkup(
     <>
       <title>{title}</title>
+      {hero && <link rel="preload" as="image" href={`/mobile${hero}`} media={mobileMedia} fetchPriority="high" />}
       {canonical && <link data-page-seo="" rel="canonical" href={canonical} />}
       {meta.map((attributes, index) => <meta key={index} data-page-seo="" {...attributes} />)}
       {schemas.map((schema, index) => (

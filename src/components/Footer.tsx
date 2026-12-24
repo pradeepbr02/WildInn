@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
+import ResponsivePhoto, { footerPhoto } from './ResponsivePhoto';
 
 export default function Footer() {
   const scrolltoTop = () => {
@@ -19,7 +20,7 @@ export default function Footer() {
         <div
           className="relative overflow-hidden text-[#FAF7F2] rounded-[2.5rem] px-6 py-10 sm:p-10 lg:p-16 border border-white/10 shadow-xl"
         >
-          <img src="/img/pexels-uday-kiran-38711535-8509294.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[center_30%]" />
+          <ResponsivePhoto src={footerPhoto} alt="" loading="lazy" fetchPriority="low" className="absolute inset-0 size-full object-cover object-[center_30%]" />
           <div className="absolute inset-0 bg-black/65 z-0 pointer-events-none" />
           
           {/* Main Footer Content */}

@@ -67,6 +67,7 @@ export default function Navbar() {
                 <img
                   src="/logo.webp"
                   alt=""
+                  fetchPriority="low"
                   className="w-9 h-9 shrink-0 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-110"
                 />
                 <span className="flex items-baseline gap-1.5">

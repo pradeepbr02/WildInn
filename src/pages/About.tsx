@@ -1,7 +1,6 @@
 import { motion } from 'motion/react';
 import { Compass, Shield, Award } from 'lucide-react';
 import SectionEyebrow from '../components/SectionEyebrow';
-import SEO from '../components/SEO';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -23,38 +22,13 @@ const itemVariants = {
 };
 
 export default function About() {
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.wildinn.in/'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'About',
-        'item': 'https://www.wildinn.in/about'
-      }
-    ]
-  };
-
   return (
     <div id="about-page" className="bg-black text-white min-h-screen space-y-0">
-      <SEO 
-        title="About Us" 
-        description="Learn more about Wild Inn, our safari planning, conservation commitments, and naturalist partners."
-        structuredData={breadcrumbSchema}
-      />
-      
       {/* 1. HERO SECTION */}
       <section id="about-hero" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-12">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6 }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end"
         >

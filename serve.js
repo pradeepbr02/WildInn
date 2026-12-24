@@ -20,11 +20,18 @@ const app = express();
 
 app.use(createApiApp());
 
-app.use(express.static(DIST, { index: false, maxAge: '1h' }));
+app.use(express.static(DIST, { maxAge: '1h', redirect: false }));
 
-// SPA fallback — every non-API route returns index.html.
-app.get('*', (_req, res) => {
-  res.sendFile(join(DIST, 'index.html'));
+// Serve the same extensionless HTML routes as Vercel.
+app.get(/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?$/, (req, res, next) => {
+  const route = req.path.slice(1).replace(/\/$/, '');
+  res.sendFile(`${route}.html`, { root: DIST, maxAge: '1h' }, (error) => {
+    if (error) next(error.status === 404 ? undefined : error);
+  });
+});
+
+app.use((_req, res) => {
+  res.status(404).sendFile(join(DIST, '404.html'));
 });
 
 app.listen(PORT, () => {

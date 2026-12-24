@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "tsx scripts/build-pricing.ts && node scripts/generate-sitemap.cjs && node scripts/build-reels-data.mjs && vite build",
+    "build": "tsx scripts/build-pricing.ts && node scripts/build-reels-data.mjs && vite build && tsx scripts/prerender.tsx",
     "prebuild:pricing": "tsx scripts/build-pricing.ts",
     "preview": "vite preview",
     "serve": "node serve.js",

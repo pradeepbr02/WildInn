@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import SearchModal from './SearchModal';
 import { WhatsAppIcon, WHATSAPP_URL } from './WhatsAppButton';
-import logoUrl from '../assets/logo.webp';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -66,7 +65,7 @@ export default function Navbar() {
             <div className="shrink-0">
               <Link id="logo-link" to="/" className="group flex items-center gap-2.5 md:gap-3">
                 <img
-                  src={logoUrl}
+                  src="/logo.webp"
                   alt=""
                   className="w-9 h-9 shrink-0 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-110"
                 />

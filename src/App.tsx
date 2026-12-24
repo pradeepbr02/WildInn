@@ -1,21 +1,31 @@
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect, useState, Suspense, lazy } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { createElement, useEffect, useState, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MobileTabBar from './components/MobileTabBar';
 import WhatsAppFloat from './components/WhatsAppButton';
 import AmbientSound from './components/AmbientSound';
-import logoUrl from './assets/logo.webp';
+import SEO from './components/SEO';
+import NotFound from './pages/NotFound';
 
 
-const Home = lazy(() => import('./pages/Home'));
-const Tours = lazy(() => import('./pages/Tours'));
-const TourDetail = lazy(() => import('./pages/TourDetail'));
-const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Reels = lazy(() => import('./pages/Reels'));
-const Admin = lazy(() => import('./pages/Admin'));
+const routes = [
+  { path: '/', load: () => import('./pages/Home') },
+  { path: '/experiences', load: () => import('./pages/Tours') },
+  { path: '/experiences/:slug', load: () => import('./pages/TourDetail') },
+  { path: '/about', load: () => import('./pages/About') },
+  { path: '/contact', load: () => import('./pages/Contact') },
+  { path: '/reels', load: () => import('./pages/Reels') },
+  { path: '/admin', load: () => import('./pages/Admin') },
+];
+
+const lazyRoutes = routes.map(({ path, load }) => ({ path, Page: lazy(load) }));
+
+export async function loadPublicPages() {
+  const publicRoutes = routes.filter(route => route.path !== '/admin');
+  return new Map(await Promise.all(publicRoutes.map(async ({ path, load }) => [path, (await load()).default] as const)));
+}
 
 // Scroll To Top component to fix standard SPA navigation scroll retention issues
 function ScrollToTop() {
@@ -31,11 +41,16 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
-  const [isSiteLoading, setIsSiteLoading] = useState(true);
+export default function App({ showIntro = false, publicPages }: {
+  showIntro?: boolean;
+  publicPages?: Awaited<ReturnType<typeof loadPublicPages>>;
+}) {
+  const [isSiteLoading, setIsSiteLoading] = useState(showIntro);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (!showIntro) return;
+
     // Custom fine-grained progress counter for the premium luxury feel
     let interval: NodeJS.Timeout;
     const duration = 2000; // Elegant 2 seconds load time
@@ -58,10 +73,11 @@ export default function App() {
     }, step);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [showIntro]);
 
   return (
-    <Router>
+    <>
+      <SEO />
       <AnimatePresence mode="wait">
         {isSiteLoading && (
           <motion.div
@@ -91,7 +107,7 @@ export default function App() {
                 className="relative w-28 h-28 rounded-full overflow-hidden border border-[#D39E82]/20 shadow-2xl shadow-[#D39E82]/5 bg-white flex items-center justify-center p-0.5 z-10"
               >
                 <img
-                  src={logoUrl}
+                  src="/logo.webp"
                   alt="Wild Inn Loader Logo"
                   className="w-full h-full rounded-full object-cover"
                 />
@@ -100,7 +116,7 @@ export default function App() {
               {/* Typography Group */}
               <div className="mt-10 flex flex-col items-center text-center z-10">
                 {/* Brand Name */}
-                <motion.h1
+                <motion.p
                   initial={{ opacity: 0, letterSpacing: "0.2em", y: 10 }}
                   animate={{ opacity: 1, letterSpacing: "0.5em", y: 0 }}
                   exit={{ y: -20, opacity: 0, transition: { duration: 0.5, ease: "easeIn" } }}
@@ -108,7 +124,7 @@ export default function App() {
                   className="font-sans text-2xl font-light text-white uppercase ml-[0.5em]"
                 >
                   Wild Inn
-                </motion.h1>
+                </motion.p>
 
                 {/* Micro thin gold divider line */}
                 <motion.div
@@ -149,16 +165,11 @@ export default function App() {
             </div>
           }>
             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/experiences" element={<Tours />} />
-              <Route path="/experiences/:slug" element={<TourDetail />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/reels" element={<Reels />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/contact" element={<Contact />} />
-              
-              {/* Catch-all route to redirect back to Home */}
-              <Route path="*" element={<Home />} />
+              {lazyRoutes.map(({ path, Page }) => {
+                const RoutePage = publicPages?.get(path) ?? Page;
+                return createElement(Route, { key: path, path, element: <RoutePage /> });
+              })}
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>
@@ -169,6 +180,6 @@ export default function App() {
         <WhatsAppFloat />
         <AmbientSound />
       </div>
-    </Router>
+    </>
   );
 }

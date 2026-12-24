@@ -1,63 +1,10 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Star, Quote, ArrowLeft, Play, Info, X, Camera, Image, Sun, Car, Route, ArrowUpRight, MessageSquare, Globe, Compass, Instagram, Linkedin } from 'lucide-react';
-import SectionEyebrow from '../components/SectionEyebrow';
-import TourCard from '../components/TourCard';
+import { ArrowUpRight } from 'lucide-react';
 import { DESTINATIONS } from '../data/destinationsData';
-import SEO from '../components/SEO';
-import masaiMaraUrl from '../assets/masai-mara.webp';
 
 export default function Home() {
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
-
-  const orgSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    'name': 'Wild Inn',
-    'url': 'https://www.wildinn.in/',
-    'logo': 'https://www.wildinn.in/wild-inn-logo.webp',
-    'sameAs': [
-      'https://www.instagram.com/wild.inn_/'
-    ],
-    'contactPoint': {
-      '@type': 'ContactPoint',
-      'telephone': '+918525911685',
-      'contactType': 'customer service',
-      'email': 'support@wildinn.com'
-    }
-  };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    'name': 'Wild Inn',
-    'url': 'https://www.wildinn.in/'
-  };
-
-  const homeSchemas = [orgSchema, websiteSchema];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-  };
-
   return (
     <div id="home-page-container" className="space-y-0 bg-black text-white">
-      <SEO 
-        description="Wild Inn curates extraordinary luxury wildlife safari journeys across South India's finest reserves - Kabini, Bandipur, and Masinagudi."
-        structuredData={homeSchemas}
-      />
-      
       {/* SECTION A: Hero (Bottom-Aligned Content to Unobstruct Center) */}
       <section 
         id="hero-section" 
@@ -88,11 +35,10 @@ export default function Home() {
               Premium Wilderness Safaris
             </span>
             <h1 className="font-sans text-[36px] sm:text-[48px] md:text-[56px] lg:text-[64px] font-normal tracking-tight leading-[1.1] text-white">
-              Where the Wild Becomes <br className="hidden sm:inline" />
-              a Story Worth Telling
+              Wildlife Safaris in Kabini and Beyond
             </h1>
             <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed font-sans font-light max-w-xl">
-              Wild Inn curates extraordinary safari journeys across South India's finest wilderness - Kabini, Bandipur, and Masinagudi - bringing together luxury stays, expert naturalists, and seamless planning under one trusted name.
+              Wild Inn plans guided safaris and stays in Kabini, Bandipur and Masinagudi. Compare packages for forest drives, wildlife photography and weekends near the reserves.
             </p>
           </div>
           
@@ -118,7 +64,7 @@ export default function Home() {
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="group relative rounded-[2.2rem] overflow-hidden aspect-[16/12] sm:aspect-[16/9] lg:aspect-[16/7.5] w-full bg-charcoal">
             <img
-              src={masaiMaraUrl}
+              src="/masai-mara.webp"
               alt="Masai Mara, Kenya — big cats in the golden savannah"
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover object-[60%_38%] sm:object-[center_42%] select-none transition-transform duration-700 group-hover:scale-[1.03]"

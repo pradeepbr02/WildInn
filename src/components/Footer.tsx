@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
-import logoUrl from '../assets/logo.webp';
 
 export default function Footer() {
   const scrolltoTop = () => {
@@ -35,7 +34,7 @@ export default function Footer() {
             <div className="md:col-span-6 space-y-6">
               <Link id="footer-logo" to="/" className="flex items-center gap-4 group" onClick={scrolltoTop}>
                 <img
-                  src={logoUrl}
+                  src="/logo.webp"
                   alt="Wild Inn Logo"
                   className="w-12 h-12 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-110"
                 />

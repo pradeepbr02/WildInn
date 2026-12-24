@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import {
-  ArrowLeft, Check, AlertTriangle,
-  MapPin, Info
-} from 'lucide-react';
+import { ArrowLeft, Check, MapPin, Info } from 'lucide-react';
 
 import { DESTINATIONS, COMING_SOON } from '../data/destinationsData';
-import SEO from '../components/SEO';
 import CheckoutDialog from '../components/CheckoutDialog';
 import PackageInfoDialog from '../components/PackageInfoDialog';
 import { usePackagePrices } from '../hooks/usePackagePrices';
+import NotFound from './NotFound';
 
 const priceValue = (price: string) => Number(String(price).replace(/[^\d]/g, '')) || 0;
 
@@ -36,72 +33,34 @@ export default function TourDetail() {
 
   if (!destination) {
     const upcoming = COMING_SOON.find(d => d.id === slug);
+    if (!upcoming) return <NotFound />;
 
     return (
-      <div className="bg-black min-h-screen flex items-center justify-center pt-24">
-        <div className="max-w-md bg-white/5 rounded-2xl border border-white/10 p-8 space-y-4  text-center">
-          {upcoming ? (
+      <section className="mx-auto w-full max-w-6xl px-6 pb-16 pt-28 sm:px-10 sm:pt-36">
+        <Link to="/experiences" className="mb-6 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
+          <ArrowLeft className="h-4 w-4" />
+          All Safari Experiences
+        </Link>
+        <div className="grid overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 md:grid-cols-2">
+          <img
+            src={upcoming.heroImage}
+            alt={upcoming.name}
+            className={`aspect-[4/3] h-full w-full object-cover ${upcoming.imagePosition}`}
+            fetchPriority="high"
+          />
+          <div className="flex flex-col justify-center gap-4 p-6 sm:p-10">
             <p className="text-xs font-mono uppercase tracking-widest text-[#D39E82]">Coming Soon</p>
-          ) : (
-            <AlertTriangle className="w-12 h-12 text-white mx-auto" />
-          )}
-          <h1 className="font-sans text-2xl font-normal text-white">{upcoming?.name ?? 'Destination Not Found'}</h1>
-          <p className="text-sm text-white/60 leading-relaxed">
-            {upcoming?.description ?? "We couldn't find the wilderness destination you are looking for."}
-          </p>
-          <Link
-            to="/experiences"
-            className="inline-flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-black bg-white px-6 py-3 rounded-full hover:bg-white/90 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Experiences</span>
-          </Link>
+            <h1 className="text-3xl font-normal text-white sm:text-5xl">{upcoming.name}</h1>
+            <p className="text-sm leading-relaxed text-white/80">{upcoming.description}</p>
+            <p className="text-sm leading-relaxed text-white/70">{upcoming.planningNote}</p>
+            <Link to="/experiences/kabini" className="mt-2 w-fit text-sm font-medium text-white underline underline-offset-4">
+              Explore available Kabini safari packages
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
     );
   }
-
-  // Define dynamic structured schemas
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.wildinn.in/'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'Experiences',
-        'item': 'https://www.wildinn.in/experiences'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 3,
-        'name': destination.name,
-        'item': `https://www.wildinn.in/experiences/${destination.id}`
-      }
-    ]
-  };
-
-  const destinationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'TouristDestination',
-    'name': `${destination.name} Safari Experience`,
-    'description': destination.description,
-    'image': destination.heroImage,
-    'touristType': 'Wildlife Enthusiasts, Photographers, Adventure Seekers',
-    ...(['kabini', 'bandipur', 'masinagudi'].includes(destination.id) && { geo: {
-      '@type': 'GeoCoordinates',
-      'latitude': destination.id === 'kabini' ? '11.9212' : destination.id === 'bandipur' ? '11.6667' : '11.5333',
-      'longitude': destination.id === 'kabini' ? '76.2736' : destination.id === 'bandipur' ? '76.6333' : '76.6167'
-    } }),
-  };
-
-  const schemas = [breadcrumbSchema, destinationSchema];
 
   const handleEnquire = () => {
     navigate('/contact');
@@ -109,13 +68,6 @@ export default function TourDetail() {
 
   return (
     <div className="bg-black text-white min-h-screen font-sans selection:bg-[#D39E82] selection:text-black">
-      <SEO 
-        title={`${destination.name} Safari`}
-        description={destination.description}
-        ogImage={destination.heroImage}
-        structuredData={schemas}
-      />
-      
       {/* 1. Hero Section */}
       <section className="relative w-full h-[60vh] min-h-[420px] sm:h-screen sm:min-h-[700px] flex items-end pb-10 sm:pb-24">
         <div className="absolute inset-0 z-0">
@@ -135,7 +87,7 @@ export default function TourDetail() {
             <span>All Destinations</span>
           </Link>
           <h1 className="text-5xl sm:text-7xl lg:text-8xl font-sans font-normal tracking-tight text-white mb-4">
-            {destination.name}
+            {destination.id === 'kabini' ? 'Kabini Safari Packages' : destination.name}
           </h1>
           <div className="flex flex-wrap items-center gap-4 text-white/90 text-sm font-mono tracking-wider uppercase">
             <span className="flex items-center gap-2"><MapPin className="w-4 h-4" /> {destination.region ?? (destination.id === 'masai-mara' ? 'Kenya' : 'South India')}</span>
@@ -147,9 +99,12 @@ export default function TourDetail() {
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
 
         {/* 2. Available Packages */}
-        <section className="py-24">
-          <div className="mb-12">
+        <section className="py-16 sm:py-24">
+          <div className="mb-12 space-y-4">
             <h2 className="text-3xl sm:text-4xl font-sans text-white mb-4">Available Packages</h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-white/75 sm:text-base">
+              {destination.planningNote ?? destination.description}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

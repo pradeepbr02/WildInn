@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 import { DESTINATIONS, COMING_SOON } from '../data/destinationsData';
-import SEO from '../components/SEO';
 import { usePackagePrices } from '../hooks/usePackagePrices';
 
 export default function Tours() {
@@ -18,42 +17,19 @@ export default function Tours() {
     return min.toLocaleString('en-IN');
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.wildinn.in/'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'Experiences',
-        'item': 'https://www.wildinn.in/experiences'
-      }
-    ]
-  };
-
   return (
     <div id="experiences-discovery-page" className="bg-black text-white min-h-screen font-sans selection:bg-[#D39E82] selection:text-black">
-      <SEO 
-        title="Wildlife Experiences" 
-        description="Explore safari packages and book wildlife experiences across India and Kenya."
-        structuredData={breadcrumbSchema}
-      />
-      
       {/* 2. Destination Grid */}
       <section id="destinations-grid" className="w-full bg-black pt-32 pb-24 sm:pt-40 sm:pb-32 scroll-mt-16">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 space-y-24">
           
+          <h1 className="text-4xl font-normal tracking-tight sm:text-6xl">Wildlife Safari Experiences</h1>
+
           {DESTINATIONS.map((dest, idx) => (
             <motion.div 
               key={dest.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 24 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8 }}
               className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
@@ -129,7 +105,11 @@ export default function Tours() {
                   className={`aspect-[16/9] w-full object-cover ${destination.imagePosition}`}
                 />
                 <div className="space-y-2 p-6 sm:p-8">
-                  <h3 className="text-xl text-white">{destination.name}</h3>
+                  <h3 className="text-xl text-white">
+                    <Link to={`/experiences/${destination.id}`} className="hover:underline underline-offset-4">
+                      {destination.name}
+                    </Link>
+                  </h3>
                   <p className="text-sm text-white/60">{destination.description}</p>
                 </div>
               </article>

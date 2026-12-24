@@ -2,7 +2,9 @@ export const DESTINATIONS = [
   {
     id: 'kabini',
     name: 'Kabini',
-    description: "Kabini is one of South India's finest wildlife destinations known for tiger sightings, black panthers, elephants and riverside luxury lodges.",
+    description: 'Compare Kabini safari packages near Nagarahole National Park in Karnataka, from forest stays to riverside resorts with guided safaris.',
+    planningNote: 'Kabini is a gateway to Nagarahole National Park. Forest drives go into the woods, while boat safaris explore the Kabini backwaters when available. Compare the stays and itineraries below to see which safaris and meals each package includes.',
+    region: 'Karnataka',
     heroImage: '/img/pexels-roshanravi-35170201.webp',
     imagePosition: 'object-[center_18%] sm:object-[center_12%]',
     packages: [
@@ -512,8 +514,9 @@ export const DESTINATIONS = [
 export const COMING_SOON = [
   {
     id: 'brt',
-    name: 'Biligiri Ranganatha Swamy (BRT)',
-    description: 'A unique confluence of the Western and Eastern Ghats.',
+    name: 'BRT Tiger Reserve',
+    description: 'The Biligiri Ranganatha Swamy Temple (BRT) Tiger Reserve in Karnataka connects the Eastern and Western Ghats.',
+    planningNote: 'Also known as BR Hills, the reserve lies in Chamarajanagar district. Its wooded slopes and hilltop grasslands are home to elephants, gaur and a wide variety of birds.',
     heroImage: '/img/pexels-leon-aschemann-734730704-27834738.webp',
     imagePosition: 'object-center',
     region: 'Karnataka'
@@ -521,7 +524,8 @@ export const COMING_SOON = [
   {
     id: 'anamalai',
     name: 'Anamalai Tiger Reserve',
-    description: 'Vast rainforests and incredible endemic biodiversity.',
+    description: 'Anamalai Tiger Reserve protects rainforest and hill habitats in the Western Ghats of Tamil Nadu.',
+    planningNote: 'The reserve spans parts of Coimbatore and Tiruppur districts. Its forests are home to elephants, gaur and lion-tailed macaques.',
     heroImage: '/img/pexels-leon-aschemann-734730704-29186371.webp',
     imagePosition: 'object-[center_55%]',
     region: 'Tamil Nadu'

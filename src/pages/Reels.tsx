@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Film } from 'lucide-react';
-import SEO from '../components/SEO';
 import ReelPlayer from '../components/ReelPlayer';
 import { useReels } from '../hooks/useReels';
 
@@ -17,11 +16,7 @@ export default function Reels() {
 
   return (
     <div className="fixed inset-0 z-40 bg-black">
-      <SEO
-        title="Reels"
-        description="Short films from Wild Inn safaris across South India — Kabini, Bandipur, Masinagudi and beyond."
-      />
-
+      <h1 className="sr-only">Wildlife Safari Reels</h1>
       {/* Back */}
       <button
         type="button"
@@ -41,7 +36,7 @@ export default function Reels() {
       {!loading && (error || reels.length === 0) && (
         <div className="flex h-full w-full flex-col items-center justify-center px-8 text-center">
           <Film className="mb-4 h-8 w-8 text-white/40" />
-          <h1 className="font-sans text-xl font-normal text-white">Reels are on their way</h1>
+          <h2 className="font-sans text-xl font-normal text-white">Reels are on their way</h2>
           <p className="mt-2 max-w-xs text-sm font-light text-white/60">
             {error
               ? 'We could not load the feed just now. Please try again shortly.'

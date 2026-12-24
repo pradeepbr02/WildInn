@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Clock, Mail, ArrowUpRight, CheckCircle2, AlertCircle, ChevronDown, Calendar, Plus, Minus, Instagram } from 'lucide-react';
-import { TOURS } from '../data';
 import { DESTINATIONS } from '../data/destinationsData';
-import SEO from '../components/SEO';
+
+function getTodayDateString() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -21,14 +27,11 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [minimumDate, setMinimumDate] = useState<string>();
 
-  const getTodayDateString = () => {
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const day = String(today.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  };
+  useEffect(() => {
+    setMinimumDate(getTodayDateString());
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -110,33 +113,8 @@ export default function Contact() {
     }
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.wildinn.in/'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'Contact Us',
-        'item': 'https://www.wildinn.in/contact'
-      }
-    ]
-  };
-
   return (
     <div id="contact-page-wrapper" className="bg-black text-white min-h-screen pt-28 sm:pt-32 pb-6 flex flex-col font-sans">
-      <SEO 
-        title="Contact Us" 
-        description="Connect with our safari curators to plan your custom luxury itinerary in South India. Standard responses in 1-2 hours."
-        structuredData={breadcrumbSchema}
-      />
-      
       {/* SECTION 1: Contact Header */}
       <section id="contact-header-section" className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 pt-8 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end w-full">
@@ -332,7 +310,7 @@ export default function Contact() {
                             name="date"
                             value={formData.date}
                             onChange={handleChange}
-                            min={getTodayDateString()}
+                            min={minimumDate}
                             className="w-full px-5 py-3.5 bg-white/5 focus:bg-white/10 border border-white/10 focus:border-white/30 rounded-xl text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-white/10 text-sm sm:text-base transition-all [color-scheme:dark]"
                           />
                         </div>

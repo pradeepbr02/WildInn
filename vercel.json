@@ -2,9 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:page(about|admin|contact|experiences|reels).html", "destination": "/:page", "permanent": true },
+    { "source": "/experiences/:slug([a-z0-9-]+).html", "destination": "/experiences/:slug", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" }
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/:page(about|admin|contact|experiences|reels)", "destination": "/:page.html" },
+    { "source": "/experiences/:slug([a-z0-9-]+)", "destination": "/experiences/:slug.html" }
   ]
 }

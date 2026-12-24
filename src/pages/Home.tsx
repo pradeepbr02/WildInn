@@ -5,6 +5,13 @@ import { EXPEDITION_NAME } from '../lib/brand';
 import ScenicVideo from '../components/ScenicVideo';
 import ResponsivePhoto, { backwatersPoster, heroPoster } from '../components/ResponsivePhoto';
 
+const safariPlanningLinks = [
+  { slug: 'kabini', name: 'Kabini safari packages', detail: 'Nagarahole National Park, Karnataka' },
+  { slug: 'bandipur', name: 'Bandipur jungle stays', detail: 'Bandipur Tiger Reserve, Karnataka' },
+  { slug: 'masinagudi', name: 'Masinagudi stays', detail: 'Near Mudumalai Tiger Reserve, Tamil Nadu' },
+  { slug: 'brt', name: 'BRT Tiger Reserve', detail: 'BR Hills, Karnataka', comingSoon: true },
+];
+
 export default function Home() {
   return (
     <div id="home-page-container" className="space-y-0 bg-black text-white">
@@ -180,28 +187,42 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="safari-planning-heading" className="border-y border-white/10 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 xl:px-20">
-        <div className="mx-auto grid max-w-[1280px] gap-5 md:grid-cols-[1fr_2fr] md:gap-10">
-          <h2 id="safari-planning-heading" className="text-3xl font-normal tracking-tight sm:text-4xl">
-            Plan a South India Safari
-          </h2>
-          <div className="space-y-4 text-sm font-light leading-relaxed text-white/75 sm:text-base">
-            <p>
-              Starting in Bengaluru (Bangalore) or Mysuru (Mysore)? Compare{' '}
-              <Link to="/experiences/kabini" className="text-white underline underline-offset-4">Kabini safari packages</Link>
-              {' '}near Nagarahole National Park with{' '}
-              <Link to="/experiences/bandipur" className="text-white underline underline-offset-4">Bandipur jungle stays</Link>.
-              If you’re travelling from Chennai, explore{' '}
-              <Link to="/experiences/masinagudi" className="text-white underline underline-offset-4">Masinagudi stays near Mudumalai Tiger Reserve</Link>
-              {' '}in Tamil Nadu.
+      <section aria-labelledby="safari-planning-heading" className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="grid gap-6 rounded-[1.75rem] border border-white/10 bg-[#101010] p-5 sm:gap-8 sm:p-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center lg:gap-14 lg:p-12">
+          <div>
+            <h2 id="safari-planning-heading" className="text-balance text-3xl font-normal leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              Plan a South India Safari
+            </h2>
+            <p className="mt-3 max-w-sm text-pretty text-sm leading-relaxed text-white/75 sm:text-base">
+              Compare safari destinations and get help planning your trip from Bengaluru, Mysuru or Chennai.
             </p>
-            <p>
-              Our safari in{' '}
-              <Link to="/experiences/brt" className="text-white underline underline-offset-4">BRT Tiger Reserve (BR Hills)</Link>
-              {' '}is coming soon. For a trip you can plan now,{' '}
-              <Link to="/contact" className="text-white underline underline-offset-4">ask us about available stays and travel options</Link>.
-            </p>
+            <Link
+              to="/contact"
+              className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-sm font-medium hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Get help planning
+              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+            </Link>
           </div>
+          <ul className="divide-y divide-white/10 rounded-2xl border border-white/10">
+            {safariPlanningLinks.map(({ slug, name, detail, comingSoon }) => (
+              <li key={slug}>
+                <Link
+                  to={`/experiences/${slug}`}
+                  className="group flex min-h-16 items-center justify-between gap-3 rounded-xl px-3 py-3 hover:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white sm:px-4"
+                >
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <span className="text-sm font-medium text-white sm:text-base">{name}</span>
+                      {comingSoon && <span className="text-xs text-[#D39E82]">Coming soon</span>}
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-snug text-white/65 sm:text-sm">{detail}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-white/65 group-hover:text-white" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 import { DESTINATIONS, COMING_SOON } from '../data/destinationsData';
 import { usePackagePrices } from '../hooks/usePackagePrices';
+import ResponsivePhoto from '../components/ResponsivePhoto';
 
 export default function Tours() {
   const { withLivePrice } = usePackagePrices();
@@ -37,10 +38,11 @@ export default function Tours() {
               {/* Image side */}
               <div className={`lg:col-span-7 ${idx % 2 !== 0 ? 'lg:order-2' : ''}`}>
                 <Link to={`/experiences/${dest.id}`} className="block relative rounded-[2rem] overflow-hidden aspect-[4/3] lg:aspect-[16/10]">
-                  <img 
+                  <ResponsivePhoto
                     src={dest.heroImage} 
                     alt={dest.name}
-                    loading="lazy"
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
                     className={`absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 ${(dest as any).imagePosition || 'object-center'}`}
                     referrerPolicy="no-referrer"
                   />
@@ -51,14 +53,18 @@ export default function Tours() {
               {/* Content side */}
               <div className={`lg:col-span-5 space-y-8 ${idx % 2 !== 0 ? 'lg:order-1' : ''}`}>
                 <div>
-                  <h2 className="text-4xl sm:text-5xl font-sans text-white mb-4">{dest.name}</h2>
+                  <h2 className="text-3xl sm:text-5xl font-sans text-white mb-4">
+                    <Link to={`/experiences/${dest.id}`} className="hover:underline underline-offset-4">
+                      {dest.id === 'kabini' ? 'Kabini Safari Packages' : dest.name}
+                    </Link>
+                  </h2>
                   <p className="text-white/70 text-lg leading-relaxed font-light">
                     {dest.description}
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-white/50">Wildlife Highlights</h4>
+                  <h3 className="text-xs font-mono uppercase tracking-widest text-white/70">Wildlife Highlights</h3>
                   <div className="flex flex-wrap gap-2">
                     {['Tiger', 'Elephant', 'Leopard', 'Birdlife'].map((animal, i) => (
                       <span key={i} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-white/80">
@@ -83,7 +89,7 @@ export default function Tours() {
                   to={`/experiences/${dest.id}`}
                   className="group/pill inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-white transition-colors hover:border-white/30 hover:bg-white/10 hover:text-[#D39E82] font-sans uppercase tracking-wider text-sm font-medium"
                 >
-                  <span>Book Now</span>
+                  <span>View packages<span className="sr-only"> for {dest.name}</span></span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover/pill:translate-x-1" />
                 </Link>
               </div>
@@ -98,7 +104,7 @@ export default function Tours() {
           <div className="grid gap-6 sm:grid-cols-2">
             {COMING_SOON.map((destination) => (
               <article key={destination.id} className="overflow-hidden rounded-[2rem] border border-white/10 bg-[#121212]">
-                <img
+                <ResponsivePhoto
                   src={destination.heroImage}
                   alt={destination.name}
                   loading="lazy"

@@ -16,25 +16,21 @@ export default function Footer() {
     <footer id="global-footer" className="bg-black w-full pt-6">
       {/* Centered Inset Card Footer */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div 
-          style={{ 
-            backgroundImage: "url('/img/pexels-uday-kiran-38711535-8509294.webp')",
-            backgroundSize: "cover",
-            backgroundPosition: "center 30%"
-          }}
-          className="relative overflow-hidden text-[#FAF7F2] rounded-[2.5rem] p-10 sm:p-12 lg:p-16 border border-white/10 shadow-xl"
+        <div
+          className="relative overflow-hidden text-[#FAF7F2] rounded-[2.5rem] px-6 py-10 sm:p-10 lg:p-16 border border-white/10 shadow-xl"
         >
-          {/* Subtle low-opacity dark overlay to ensure maximum text readability */}
-          <div className="absolute inset-0 bg-black/25 z-0 pointer-events-none" />
+          <img src="/img/pexels-uday-kiran-38711535-8509294.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[center_30%]" />
+          <div className="absolute inset-0 bg-black/65 z-0 pointer-events-none" />
           
           {/* Main Footer Content */}
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start">
             
             {/* Left Brand Column */}
-            <div className="md:col-span-6 space-y-6">
+            <div className="md:col-span-5 space-y-6">
               <Link id="footer-logo" to="/" className="flex items-center gap-4 group" onClick={scrolltoTop}>
                 <img
                   src="/logo.webp"
+                  loading="lazy"
                   alt="Wild Inn Logo"
                   className="w-12 h-12 rounded-full object-cover border border-white/10 transition-transform duration-300 group-hover:scale-110"
                 />
@@ -49,7 +45,7 @@ export default function Footer() {
             </div>
 
             {/* Right Links Columns */}
-            <div className="md:col-span-6 grid grid-cols-2 gap-8 md:gap-12 md:justify-items-end">
+            <div className="md:col-span-7 grid grid-cols-1 min-[460px]:grid-cols-2 gap-8 md:justify-items-end">
               
               {/* Navigation Links Column */}
               <div className="space-y-4">
@@ -73,7 +69,7 @@ export default function Footer() {
               </div>
 
               {/* Contact & Social Column */}
-              <div className="space-y-4 text-left md:text-left min-w-[160px]">
+              <div className="space-y-4 text-left">
                 <span className="text-white/40 text-xs sm:text-[13px] font-sans uppercase tracking-wider block font-medium">
                   Contact
                 </span>
@@ -82,13 +78,13 @@ export default function Footer() {
                     <span className="block text-[11px] text-white/40 font-sans uppercase">Phone</span>
                     <a
                       href="tel:+918525911685"
-                      className="text-white text-[14px] sm:text-[15px] hover:text-white/85 transition-colors font-sans font-normal block"
+                      className="text-white text-[14px] sm:text-[15px] hover:text-white/85 transition-colors font-sans font-normal flex items-center min-h-11"
                     >
                       +91 8525911685
                     </a>
                     <a
                       href="tel:+918660774511"
-                      className="text-white/60 text-[12px] sm:text-[13px] hover:text-white/85 transition-colors font-sans font-normal block mt-0.5"
+                      className="text-white/80 text-[14px] sm:text-[15px] hover:text-white/85 transition-colors font-sans font-normal flex items-center min-h-11"
                     >
                       +91 8660774511
                     </a>
@@ -123,7 +119,11 @@ export default function Footer() {
 
         </div>
 
-        {/* Outer Page-level Copyright and Legal Info Bottom Bar */}
+        <nav aria-label="Safari destinations" className="mt-6 flex flex-wrap justify-center gap-x-6 px-4 text-sm text-white/80">
+          <Link className="py-3 hover:underline" to="/experiences/kabini">Kabini safari packages</Link>
+          <Link className="py-3 hover:underline" to="/experiences/brt">BRT Tiger Reserve guide</Link>
+          <Link className="py-3 hover:underline" to="/experiences/masinagudi">Masinagudi &amp; Mudumalai</Link>
+        </nav>
         <div className="py-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-sans text-white/60">
           <div>
             © 2026 Wild Inn. All rights reserved.

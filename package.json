@@ -8,6 +8,7 @@
     "build": "tsx scripts/build-pricing.ts && node scripts/build-reels-data.mjs && vite build && tsx scripts/prerender.tsx",
     "prebuild:pricing": "tsx scripts/build-pricing.ts",
     "preview": "vite preview",
+    "test:seo": "tsx scripts/check-seo.ts",
     "serve": "node serve.js",
     "db:check": "node scripts/check-db.mjs",
     "db:coupons": "node scripts/seed-coupons.mjs",

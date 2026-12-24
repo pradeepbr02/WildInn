@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { DESTINATIONS } from '../data/destinationsData';
+import ScenicVideo from '../components/ScenicVideo';
+import ResponsivePhoto, { backwatersPoster, heroPoster } from '../components/ResponsivePhoto';
 
 export default function Home() {
   return (
@@ -8,23 +10,14 @@ export default function Home() {
       {/* SECTION A: Hero (Bottom-Aligned Content to Unobstruct Center) */}
       <section 
         id="hero-section" 
-        className="relative w-full h-[95vh] sm:h-screen flex items-end justify-start overflow-hidden pt-28 pb-16 sm:pb-24 px-6 sm:px-12 md:px-16 lg:px-24"
+        className="relative w-full min-h-[100svh] flex items-end justify-start overflow-hidden pt-36 md:pt-40 pb-28 md:pb-24 px-6 sm:px-12 md:px-16 lg:px-24"
       >
-        {/* Background Video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/img/pexels-best-safari-insights-2159031159-35751549.webp"
-          className="absolute inset-0 w-full h-full object-cover select-none z-0"
-        >
-          <source src="/video/17842220-hd_1920_1080_25fps.mp4" type="video/mp4" />
-        </video>
-        
-        {/* Elegant gradient overlay rising from bottom to protect text legibility, keeping center clear */}
-        
+        <ScenicVideo
+          film="hero-safari"
+          label="safari video"
+          poster={heroPoster}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/35 pointer-events-none" />
 
         {/* Bottom-Aligned Content Overlay */}
         <div className="relative z-20 w-full max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8 md:gap-12">
@@ -34,11 +27,11 @@ export default function Home() {
             <span className="inline-block bg-white/10 text-white/95 border border-white/20 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full backdrop-blur-xs">
               Premium Wilderness Safaris
             </span>
-            <h1 className="font-sans text-[36px] sm:text-[48px] md:text-[56px] lg:text-[64px] font-normal tracking-tight leading-[1.1] text-white">
-              Luxury Wildlife Safaris in South India
+            <h1 className="font-sans text-balance text-[clamp(2rem,8vw,3rem)] md:text-[52px] lg:text-[64px] font-normal tracking-tight leading-[1.1] text-white">
+              Wild Inn Safaris in South India
             </h1>
-            <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed font-sans font-light max-w-xl">
-              Wild Inn plans guided wildlife safaris and jungle stays in Kabini, Bandipur, Masinagudi and Mudumalai. Compare packages for forest drives, wildlife photography and weekends near the reserves.
+            <p className="text-white/95 text-base leading-relaxed font-sans max-w-xl">
+              Choose a guided Kabini safari, a forest stay in Bandipur or a quiet weekend in Masinagudi near Mudumalai Tiger Reserve.
             </p>
           </div>
           
@@ -49,7 +42,7 @@ export default function Home() {
               to="/experiences"
               className="bg-white text-black hover:bg-neutral-100 active:scale-95 transition-all px-8 py-4 rounded-full text-xs sm:text-sm font-sans font-medium text-center hover:scale-[1.02]"
             >
-              Book Now
+              Explore safari packages
             </Link>
           </div>
 
@@ -62,8 +55,8 @@ export default function Home() {
         className="w-full bg-black flex flex-col justify-center mt-[10px] py-16 lg:py-24"
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-          <div className="group relative rounded-[2.2rem] overflow-hidden aspect-[16/12] sm:aspect-[16/9] lg:aspect-[16/7.5] w-full bg-charcoal">
-            <img
+          <div className="group relative rounded-[2.2rem] overflow-hidden min-h-[280px] sm:min-h-[380px] aspect-[16/12] sm:aspect-[16/9] lg:aspect-[16/7.5] w-full bg-charcoal">
+            <ResponsivePhoto
               src="/masai-mara.webp"
               alt="Masai Mara, Kenya — big cats in the golden savannah"
               loading="lazy"
@@ -91,7 +84,7 @@ export default function Home() {
                 <Link
                   id="masai-mara-book-cta"
                   to="/experiences/masai-mara"
-                  className="inline-flex items-center gap-2 bg-white text-black hover:bg-neutral-100 active:scale-95 transition-all px-7 py-3.5 rounded-full text-xs sm:text-sm font-sans font-medium w-fit hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 bg-white text-black hover:bg-neutral-100 active:scale-95 transition-all px-4 sm:px-7 py-3.5 rounded-full text-xs sm:text-sm font-sans font-medium w-fit hover:scale-[1.02]"
                 >
                   Book Now
                   <ArrowUpRight className="w-4 h-4" />
@@ -99,7 +92,7 @@ export default function Home() {
                 <Link
                   id="masai-mara-enquire-cta"
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-white/10 text-white border border-white/20 hover:bg-white/20 active:scale-95 transition-all px-7 py-3.5 rounded-full text-xs sm:text-sm font-sans font-medium w-fit backdrop-blur-xs"
+                  className="inline-flex items-center gap-2 bg-white/10 text-white border border-white/20 hover:bg-white/20 active:scale-95 transition-all px-4 sm:px-7 py-3.5 rounded-full text-xs sm:text-sm font-sans font-medium w-fit backdrop-blur-xs"
                 >
                   Enquire
                 </Link>
@@ -112,7 +105,7 @@ export default function Home() {
       {/* SECTION C: Experiences listings ("Our Experiences") */}
       <section 
         id="our-tours" 
-        className="w-full bg-black flex flex-col justify-center lg:h-screen lg:min-h-[620px] lg:max-h-[820px] py-16 lg:py-0"
+        className="w-full bg-black flex flex-col justify-center py-16"
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
           
@@ -122,7 +115,7 @@ export default function Home() {
                 Our Experiences
               </div>
               <h2 className="font-sans text-[32px] sm:text-[38px] md:text-[42px] lg:text-[46px] leading-[1.1] tracking-tight text-white font-normal max-w-2xl">
-                Journeys Curated for the Way You Want to Discover the Wild
+                Explore South India with WildInn
               </h2>
             </div>
             <div className="flex items-center gap-3 shrink-0">
@@ -134,6 +127,7 @@ export default function Home() {
               </Link>
               <Link 
                 to="/experiences"
+                aria-label="See all safari experiences"
                 className="w-12 h-12 rounded-full bg-white/10 border border-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-transform hover:scale-105"
               >
                 <ArrowUpRight className="w-5 h-5 text-white" />
@@ -150,7 +144,7 @@ export default function Home() {
                 className="group relative block rounded-[2.2rem] overflow-hidden aspect-[3/4.2] w-full bg-charcoal  transition-transform duration-500 hover:-translate-y-1.5"
               >
                 {/* Image */}
-                <img
+                <ResponsivePhoto
                   referrerPolicy="no-referrer"
                   src={dest.heroImage}
                   alt={dest.name}
@@ -165,13 +159,12 @@ export default function Home() {
                   <ArrowUpRight className="w-4 h-4 text-black" />
                 </div>
 
-                {/* Dark gradient overlay */}
-                
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent" />
 
                 {/* Left/Bottom title & details */}
                 <div className="absolute inset-0 flex flex-col justify-end p-6">
                   <h3 className="font-sans text-[25px] font-medium leading-snug text-white mb-1.5">
-                    {dest.name}
+                    {dest.id === 'kabini' ? 'Kabini Safari' : dest.name}
                   </h3>
                   <p className="text-white/70 text-xs font-sans leading-snug mb-3 line-clamp-2">
                     {dest.description}
@@ -198,7 +191,7 @@ export default function Home() {
               {' '}near Nagarahole National Park with{' '}
               <Link to="/experiences/bandipur" className="text-white underline underline-offset-4">Bandipur jungle stays</Link>.
               If you’re travelling from Chennai, explore{' '}
-              <Link to="/experiences/masinagudi" className="text-white underline underline-offset-4">Masinagudi and Mudumalai safaris</Link>
+              <Link to="/experiences/masinagudi" className="text-white underline underline-offset-4">Masinagudi stays near Mudumalai Tiger Reserve</Link>
               {' '}in Tamil Nadu.
             </p>
             <p>
@@ -237,24 +230,15 @@ export default function Home() {
           <div 
             className="group relative block rounded-[2.2rem] overflow-hidden aspect-[16/10] sm:aspect-[16/9.5] lg:aspect-[16/8.2] w-full bg-charcoal "
           >
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="none"
-              poster="/img/pexels-ashwani-sharma-2153169983-35486562.webp"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-            >
-              <source src="/video/in-motion.webm" type="video/webm" />
-              <source src="/video/in-motion.mp4" type="video/mp4" />
-            </video>
-            
-            {/* Top dark gradient and bottom dark gradient overlay */}
-            
+            <ScenicVideo
+              film="in-motion"
+              label="Kabini backwaters video"
+              poster={backwatersPoster}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
 
             {/* Bottom Left Quote Overlay */}
-            <div className="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 text-left text-white max-w-sm sm:max-w-md">
+            <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 text-left text-white max-w-sm sm:max-w-md">
               <p className="text-white/95 text-xs sm:text-[15px] md:text-[17px] font-sans leading-snug font-light">
                 Every visit leaves something behind — stillness, wonder, and a story worth telling.
               </p>

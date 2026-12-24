@@ -14,7 +14,7 @@ export type SearchEntry = {
 };
 
 const PAGES: SearchEntry[] = [
-  { id: 'page-home', group: 'Pages', title: 'Home', to: '/', keywords: 'home wild inn start' },
+  { id: 'page-home', group: 'Pages', title: 'Wild Inn Home', to: '/', keywords: 'home wildinn start' },
   { id: 'page-experiences', group: 'Pages', title: 'Experiences', subtitle: 'All safari journeys & packages', to: '/experiences', keywords: 'experiences tours packages safaris journeys prices' },
   { id: 'page-reels', group: 'Pages', title: 'Reels', subtitle: 'Short films from the field', to: '/reels', keywords: 'reels videos clips instagram watch' },
   { id: 'page-about', group: 'Pages', title: 'About', subtitle: 'The story behind Wild Inn', to: '/about', keywords: 'about story team philosophy' },
@@ -34,6 +34,8 @@ export function buildSearchIndex(): SearchEntry[] {
     to: `/experiences/${d.id}`,
     keywords: [
       d.name,
+      d.region,
+      d.id === 'masinagudi' ? 'madhumalai mudhumalai nilgiris' : '',
       d.description,
       ...d.packages.map((p) => `${p.name} ${p.price} ${p.unit} ${p.highlights.join(' ')}`),
     ]
@@ -47,7 +49,7 @@ export function buildSearchIndex(): SearchEntry[] {
     title: destination.name,
     subtitle: 'Coming Soon',
     to: `/experiences/${destination.id}`,
-    keywords: `${destination.name} ${destination.description} coming soon`.toLowerCase(),
+    keywords: `${destination.name} ${destination.description} ${destination.planningNote} safari coming soon`.toLowerCase(),
   }));
 
   const faq: SearchEntry[] = FAQS.map((f) => ({

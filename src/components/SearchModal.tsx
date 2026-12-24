@@ -9,8 +9,6 @@ interface SearchModalProps {
   onClose: () => void;
 }
 
-const GROUP_ORDER: SearchEntry['group'][] = ['Experiences', 'Pages', 'FAQ'];
-
 export default function SearchModal({ open, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -19,7 +17,14 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
   const navigate = useNavigate();
 
   const index = useMemo(() => buildSearchIndex(), []);
-  const results = useMemo(() => searchEntries(index, query), [index, query]);
+  // Put the best match's group first and keep keyboard order aligned with the screen.
+  const grouped = useMemo(() => {
+    const matches = searchEntries(index, query);
+    return [...new Set(matches.map(entry => entry.group))].map(group => ({
+      group, items: matches.filter(entry => entry.group === group),
+    }));
+  }, [index, query]);
+  const results = grouped.flatMap(({ items }) => items);
 
   // Reset + focus on open; lock body scroll while open.
   useEffect(() => {
@@ -63,15 +68,11 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
     }
   };
 
-  const grouped = GROUP_ORDER.map((g) => ({ group: g, items: results.filter((r) => r.group === g) })).filter(
-    (x) => x.items.length > 0
-  );
-
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh] sm:pt-[16vh]"
+          className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[5dvh] md:pt-[12dvh]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -97,21 +98,22 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search experiences, packages, pages…"
-                className="w-full bg-transparent py-4 text-sm text-white placeholder:text-white/35 focus:outline-none"
+                aria-label="Search Wild Inn"
+                placeholder="Search Wild Inn…"
+                className="min-w-0 w-full bg-transparent py-4 text-base text-white placeholder:text-white/60 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="shrink-0 rounded-md p-1 text-white/40 transition-colors hover:text-white"
+                className="shrink-0 rounded-md p-3 -mr-2 text-white/70 transition-colors hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Results */}
-            <div className="max-h-[52vh] overflow-y-auto overscroll-contain py-2">
+            <div className="max-h-[52dvh] overflow-y-auto overscroll-contain py-2">
               {query.trim() === '' && (
                 <p className="px-4 py-6 text-center text-xs text-white/35">
                   Try “Kabini”, “romantic”, “boat safari”, or “what to pack”.

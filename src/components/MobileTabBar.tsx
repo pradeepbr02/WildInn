@@ -18,10 +18,10 @@ export default function MobileTabBar() {
     <nav
       id="mobile-tab-bar"
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-50 flex justify-center md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 flex pointer-events-none justify-center md:hidden"
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
     >
-      <ul className="flex items-center gap-1.5 rounded-full border border-white/10 bg-black/70 px-2.5 py-2.5 shadow-lg shadow-black/40 backdrop-blur-xl">
+      <ul className="flex pointer-events-auto items-center gap-1.5 rounded-full border border-white/10 bg-black/70 px-2.5 py-2.5 shadow-lg shadow-black/40 backdrop-blur-xl">
         {TABS.map(({ to, label, icon: Icon }) => {
           const active = isActive(to);
           return (

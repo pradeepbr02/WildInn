@@ -2,8 +2,9 @@ export const DESTINATIONS = [
   {
     id: 'kabini',
     name: 'Kabini',
-    description: 'Compare Kabini safari packages near Nagarahole National Park in Karnataka, from forest stays to riverside resorts with guided safaris.',
-    planningNote: 'Kabini is a gateway to Nagarahole National Park. Forest drives go into the woods, while boat safaris explore the Kabini backwaters when available. Compare the stays and itineraries below to see which safaris and meals each package includes.',
+    pageTitle: 'Kabini Safari Packages near Nagarahole, Karnataka',
+    description: 'Compare three overnight Kabini safari packages with Wild Inn near Nagarahole National Park. See prices, meals and which trips include a morning safari.',
+    planningNote: 'All three Kabini trips include an overnight stay, meals and an afternoon safari. Choose the Kabini Retreat for a quiet morning after breakfast. The Wildlife Tour and Romantic Wild add a second safari before breakfast.',
     region: 'Karnataka',
     heroImage: '/img/pexels-roshanravi-35170201.webp',
     imagePosition: 'object-[center_18%] sm:object-[center_12%]',
@@ -221,7 +222,10 @@ export const DESTINATIONS = [
   {
     id: 'masinagudi',
     name: 'Masinagudi & Mudumalai',
-    description: "Explore the spectacular Mudumalai Tiger Reserve and the serene landscapes of Masinagudi. Deep jungles, varied terrain, and rich wildlife in the shadow of the Nilgiris.",
+    pageTitle: 'Masinagudi Stay near Mudumalai Tiger Reserve',
+    region: 'Tamil Nadu',
+    description: 'Plan a two-day Masinagudi stay near Mudumalai Tiger Reserve in Tamil Nadu. See what the Wild Inn retreat includes and how to plan a separate forest safari.',
+    planningNote: 'Spend a night in Masinagudi in the foothills of the Nilgiris. The retreat includes meals, a nature walk and mountain views. Allow extra time if you plan a separate visit to Mudumalai Tiger Reserve.',
     heroImage: '/img/pexels-samirusandeepa-38147409.webp',
     imagePosition: 'object-[center_10%]',
     packages: [
@@ -515,7 +519,8 @@ export const COMING_SOON = [
   {
     id: 'brt',
     name: 'BRT Tiger Reserve',
-    description: 'BRT Tiger Reserve, also called BR Hills, links the Eastern and Western Ghats in Karnataka.',
+    pageTitle: 'BRT Tiger Reserve Safari Guide to BR Hills, Karnataka',
+    description: 'Explore BRT Tiger Reserve in the BR Hills of Karnataka, where the Eastern and Western Ghats meet.',
     planningNote: 'The Biligiri Ranganatha Swamy Temple Tiger Reserve lies in Chamarajanagar district. Its wooded slopes and hilltop grasslands are home to elephants, gaur and a wide variety of birds.',
     heroImage: '/img/pexels-leon-aschemann-734730704-27834738.webp',
     imagePosition: 'object-center',

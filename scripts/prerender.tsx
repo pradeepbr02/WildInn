@@ -1,7 +1,12 @@
+import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import ffmpeg from 'ffmpeg-static';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App, { loadPublicPages } from '../src/App';
+import { heroPoster, backwatersPoster } from '../src/components/ResponsivePhoto';
+import { COMING_SOON, DESTINATIONS } from '../src/data/destinationsData';
 import { getPageHead, pageUrl, PUBLIC_PAGE_PATHS } from '../src/lib/siteSeo';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -15,6 +20,20 @@ if (!headSlot.test(template) || !template.includes(rootSlot)) {
 
 // Resolve route modules before rendering so the HTML contains visible page content.
 const publicPages = await loadPublicPages();
+
+// Resize local assets only in the build output. Keep the original files for wide screens.
+const photos = new Set([heroPoster, backwatersPoster, ...[...DESTINATIONS, ...COMING_SOON].map(d => d.heroImage)]);
+if (!ffmpeg) throw new Error('ffmpeg-static is required to build mobile photos');
+for (const photo of photos) {
+  const output = new URL(`mobile${photo}`, dist);
+  await mkdir(new URL('.', output), { recursive: true });
+  execFileSync(ffmpeg, [
+    '-hide_banner', '-loglevel', 'error', '-nostdin', '-y',
+    '-i', fileURLToPath(new URL(photo.slice(1), dist)),
+    '-vf', `scale='min(iw,${photo === heroPoster ? 1440 : 960})':-2:flags=lanczos`,
+    '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', fileURLToPath(output),
+  ]);
+}
 
 function renderHead(pathname: string) {
   const { title, canonical, meta, schemas } = getPageHead(pathname);

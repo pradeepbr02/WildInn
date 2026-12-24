@@ -2,6 +2,7 @@ import { COMING_SOON, DESTINATIONS } from '../data/destinationsData';
 
 const SITE_ORIGIN = 'https://wildinn.in';
 const SITE_NAME = 'Wild Inn';
+const ALTERNATE_NAME = 'WildInn';
 const SITE_LANGUAGE = 'en-IN';
 const DEFAULT_IMAGE = '/img/pexels-best-safari-insights-2159031159-35751549.webp';
 const SCHEMA_CONTEXT = 'https://schema.org';
@@ -25,8 +26,8 @@ type PageHead = {
 
 const homePage = {
   name: SITE_NAME,
-  title: 'Wild Inn | Luxury Wildlife Safaris & Jungle Holidays in South India',
-  description: 'Plan luxury wildlife safaris and jungle stays with Wild Inn in Kabini, Bandipur, Masinagudi and Mudumalai. Explore packages in Karnataka and Tamil Nadu.',
+  title: 'Wild Inn | Kabini Safari Packages & South India Jungle Stays',
+  description: 'Plan a wildlife holiday with Wild Inn. Compare Kabini safari packages, Bandipur forest stays and Masinagudi retreats near Mudumalai Tiger Reserve.',
 };
 
 const pages = new Map<string, Page>(Object.entries({
@@ -56,7 +57,7 @@ const pages = new Map<string, Page>(Object.entries({
 for (const destination of DESTINATIONS) {
   pages.set(`/experiences/${destination.id}`, {
     name: destination.name,
-    title: destination.id === 'kabini' ? 'Kabini Safari Packages in Karnataka' : `${destination.name} Safari Packages`,
+    title: destination.pageTitle ?? `${destination.name} Safari Packages`,
     description: destination.description,
     image: destination.heroImage,
     destination: true,
@@ -66,7 +67,7 @@ for (const destination of DESTINATIONS) {
 for (const destination of COMING_SOON) {
   pages.set(`/experiences/${destination.id}`, {
     name: destination.name,
-    title: `${destination.name} Safari in ${destination.region}`,
+    title: destination.pageTitle ?? `${destination.name} Safari in ${destination.region}`,
     description: `${destination.description} Wild Inn packages for this reserve are coming soon.`,
     image: destination.heroImage,
     destination: true,
@@ -89,6 +90,7 @@ const homeSchemas = [{
       '@type': 'TravelAgency',
       '@id': organizationId,
       name: SITE_NAME,
+      alternateName: ALTERNATE_NAME,
       url: pageUrl('/'),
       description: homePage.description,
       logo: pageUrl('/wild-inn-logo.webp'),
@@ -109,7 +111,7 @@ const homeSchemas = [{
       '@type': 'WebSite',
       '@id': websiteId,
       name: SITE_NAME,
-      alternateName: 'WildInn',
+      alternateName: ALTERNATE_NAME,
       url: pageUrl('/'),
       publisher: { '@id': organizationId },
       inLanguage: SITE_LANGUAGE,
@@ -146,11 +148,20 @@ function pageSchemas(path: string, page: Page, image: string): PageHead['schemas
   if (page.destination) {
     schemas.push({
       '@context': SCHEMA_CONTEXT,
-      '@type': 'TouristDestination',
-      name: page.name,
+      '@type': 'WebPage',
+      '@id': pageUrl(path + '#webpage'),
+      name: page.title,
       url: pageUrl(path),
       description: page.description,
-      image,
+      inLanguage: SITE_LANGUAGE,
+      isPartOf: { '@id': websiteId },
+      publisher: { '@id': organizationId, '@type': 'TravelAgency', name: SITE_NAME, url: pageUrl('/') },
+      mainEntity: {
+        '@type': 'TouristDestination',
+        name: page.name,
+        url: pageUrl(path),
+        image,
+      },
     });
   }
   return schemas;

@@ -6,6 +6,8 @@ import { ArrowLeft, Check, MapPin, Info } from 'lucide-react';
 import { DESTINATIONS, COMING_SOON } from '../data/destinationsData';
 import CheckoutDialog from '../components/CheckoutDialog';
 import PackageInfoDialog from '../components/PackageInfoDialog';
+import TripPlanning from '../components/TripPlanning';
+import ResponsivePhoto from '../components/ResponsivePhoto';
 import { usePackagePrices } from '../hooks/usePackagePrices';
 import NotFound from './NotFound';
 
@@ -41,23 +43,24 @@ export default function TourDetail() {
           <ArrowLeft className="h-4 w-4" />
           All Safari Experiences
         </Link>
-        <div className="grid overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 md:grid-cols-2">
-          <img
+        <div className="mb-12 grid overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 md:grid-cols-2">
+          <ResponsivePhoto
             src={upcoming.heroImage}
             alt={upcoming.name}
-            className={`aspect-[4/3] h-full w-full object-cover ${upcoming.imagePosition}`}
+            className={`aspect-[4/3] md:h-full w-full object-cover ${upcoming.imagePosition}`}
             fetchPriority="high"
           />
           <div className="flex flex-col justify-center gap-4 p-6 sm:p-10">
             <p className="text-xs font-mono uppercase tracking-widest text-[#D39E82]">Coming Soon</p>
-            <h1 className="text-3xl font-normal text-white sm:text-5xl">{upcoming.name}</h1>
-            <p className="text-sm leading-relaxed text-white/80">{upcoming.description}</p>
-            <p className="text-sm leading-relaxed text-white/70">{upcoming.planningNote}</p>
+            <h1 className="text-3xl font-normal text-white sm:text-5xl">{upcoming.name}{slug === 'brt' && ' Safari Guide'}</h1>
+            <p className="leading-relaxed text-white/90">{upcoming.description}</p>
+            <p className="leading-relaxed text-white/80">{upcoming.planningNote}</p>
             <Link to="/experiences/kabini" className="mt-2 w-fit text-sm font-medium text-white underline underline-offset-4">
               Explore available Kabini safari packages
             </Link>
           </div>
         </div>
+        <TripPlanning slug={upcoming.id} />
       </section>
     );
   }
@@ -69,9 +72,9 @@ export default function TourDetail() {
   return (
     <div className="bg-black text-white min-h-screen font-sans selection:bg-[#D39E82] selection:text-black">
       {/* 1. Hero Section */}
-      <section className="relative w-full h-[60vh] min-h-[420px] sm:h-screen sm:min-h-[700px] flex items-end pb-10 sm:pb-24">
+      <section className="relative w-full min-h-[max(420px,60svh)] md:min-h-[85svh] flex items-end pt-28 pb-10 md:pb-24">
         <div className="absolute inset-0 z-0">
-          <img
+          <ResponsivePhoto
             src={destination.heroImage}
             alt={destination.name}
             loading="eager"
@@ -79,6 +82,7 @@ export default function TourDetail() {
             className={`w-full h-full object-cover ${(destination as any).imagePosition || 'object-center'}`}
             referrerPolicy="no-referrer"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/40" />
         </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -86,7 +90,7 @@ export default function TourDetail() {
             <ArrowLeft className="w-4 h-4" />
             <span>All Destinations</span>
           </Link>
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-sans font-normal tracking-tight text-white mb-4">
+          <h1 className="text-[clamp(2rem,9vw,4rem)] leading-[1.08] lg:text-8xl font-sans font-normal tracking-tight text-white mb-4">
             {destination.id === 'kabini' ? 'Kabini Safari Packages' : destination.name}
           </h1>
           <div className="flex flex-wrap items-center gap-4 text-white/90 text-sm font-mono tracking-wider uppercase">
@@ -99,10 +103,10 @@ export default function TourDetail() {
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
 
         {/* 2. Available Packages */}
-        <section className="py-16 sm:py-24">
-          <div className="mb-12 space-y-4">
+        <section className="py-10 sm:py-16">
+          <div className="mb-8 space-y-4">
             <h2 className="text-3xl sm:text-4xl font-sans text-white mb-4">Available Packages</h2>
-            <p className="max-w-3xl text-sm leading-relaxed text-white/75 sm:text-base">
+            <p className="max-w-3xl text-base leading-relaxed text-white/80">
               {destination.planningNote ?? destination.description}
             </p>
           </div>
@@ -115,10 +119,10 @@ export default function TourDetail() {
               return (
               <div
                 key={i}
-                className="bg-[#121212] border border-white/10 p-8 rounded-[2rem] flex flex-col justify-between group hover:border-white/30 transition-colors"
+                className="bg-[#121212] border border-white/10 p-6 sm:p-8 rounded-[2rem] flex flex-col justify-between group hover:border-white/30 transition-colors"
               >
                 <div>
-                  <h4 className="text-xl font-sans text-white mb-2">{pkg.name}</h4>
+                  <h3 className="text-xl font-sans text-white mb-2">{pkg.name}</h3>
                   <p className="text-[11px] font-mono uppercase tracking-widest text-white/50 mb-6">{pkg.duration}</p>
 
                   <div className="mb-8">
@@ -138,14 +142,15 @@ export default function TourDetail() {
                 <div className="space-y-2">
                   <button
                     onClick={() => setInfoPkg(pkg)}
+                    aria-label={`View details for ${pkg.name}`}
                     className="inline-flex items-center justify-between w-full py-4 px-6 bg-white hover:bg-white/90 text-black rounded-full transition-colors cursor-pointer"
                   >
-                    <span className="text-xs font-sans uppercase font-semibold tracking-wider">For Info</span>
+                    <span className="text-xs font-sans uppercase font-semibold tracking-wider">View details</span>
                     <Info className="w-4 h-4" />
                   </button>
                   <button
                     onClick={handleEnquire}
-                    className="w-full py-2 text-center text-[11px] font-mono uppercase tracking-wider text-white/45 hover:text-white/80 transition-colors cursor-pointer"
+                    className="w-full min-h-11 py-2 text-center text-xs font-mono uppercase tracking-wider text-white/70 hover:text-white transition-colors cursor-pointer"
                   >
                     or enquire first
                   </button>
@@ -155,6 +160,8 @@ export default function TourDetail() {
             })}
           </div>
         </section>
+
+        <TripPlanning slug={destination.id} />
 
         {/* Big Cats of the Mara — Masai Mara only */}
         {destination.id === 'masai-mara' && (
